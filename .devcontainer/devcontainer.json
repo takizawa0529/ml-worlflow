@@ -1,0 +1,99 @@
+{
+  "name": "Existing Docker Compose (Extend)",
+  "dockerComposeFile": ["../compose.yaml"],
+  "service": "app",
+  "workspaceFolder": "/app",
+  "shutdownAction": "stopCompose",
+  "overrideCommand": true,
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "[python]": {
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit",
+            "source.organizeImports.ruff": "explicit"
+          },
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        },
+        "notebook.formatOnSave.enabled": true,
+        "notebook.codeActionsOnSave": {
+          "notebook.source.fixAll": "explicit",
+          "notebook.source.organizeImports": "explicit"
+        },
+        "autoDocstring.docstringFormat": "google",
+        "python.testing.pytestArgs": [
+          "tests",
+          "-vv",
+          "-s"
+        ],
+        "python.testing.unittestEnabled": false,
+        "python.testing.pytestEnabled": true,
+        "jupyter.interactiveWindow.textEditor.magicCommandsAsComments": true,
+        "jupyter.debugJustMyCode": false,
+        "python.analysis.inlayHints.callArgumentNames": "all",
+        "python.analysis.inlayHints.variableTypes": true,
+        "python.analysis.inlayHints.functionReturnTypes": true,
+        "launch": {
+          "version": "0.2.0",
+          "configurations": [
+            {
+              "name": "Streamlit: サーバーを起動",
+              "type": "debugpy",
+              "request": "launch",
+              "module": "streamlit",
+              "cwd": "${workspaceFolder}",
+              "console": "internalConsole",
+              "args": [
+                "run",
+                "app/app.py",
+                "--server.port",
+                "8501",
+                "--server.runOnSave",
+                "true"
+              ],
+              "justMyCode": false
+            },
+            {
+              "name": "Python: Current File",
+              "type": "debugpy",
+              "request": "launch",
+              "program": "${file}",
+              "console": "internalConsole",
+              "justMyCode": false
+            },
+            {
+              "name": "Python: Debug Test",
+              "type": "debugpy",
+              "request": "launch",
+              "purpose": ["debug-test"],
+              "console": "internalConsole",
+              "justMyCode": false
+            }
+          ]
+        }
+      },
+      "extensions": [
+        "ceintl.vscode-language-pack-ja",
+        "github.copilot",
+        "usernamehw.errorlens",
+        "gruntfuggly.todo-tree",
+        "ibm.output-colorizer",
+        "editorconfig.editorconfig",
+        "mosapride.zenkaku",
+        "ionutvmi.path-autocomplete",
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "ms-python.mypy-type-checker",
+        "njpwerner.autodocstring",
+        "ms-toolsai.jupyter",
+        "ms-toolsai.jupyter-keymap",
+        "yzane.markdown-pdf",
+        "janisdd.vscode-edit-csv",
+        "mechatroner.rainbow-csv",
+        "mhutchie.git-graph"
+      ]
+    }
+  }
+}

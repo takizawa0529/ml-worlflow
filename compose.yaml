@@ -1,0 +1,8 @@
+services:
+  app:
+    image: python:3.11
+    container_name: ml-workflow
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: sleep infinity
